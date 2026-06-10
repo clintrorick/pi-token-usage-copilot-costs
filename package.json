@@ -1,13 +1,15 @@
 {
-  "name": "@alexanderfortin/pi-token-usage",
-  "author": "Alexander Fortin",
-  "version": "0.3.0",
-  "description": "Pi coding agent extension for analyzing token usage and cost across session files",
+  "name": "pi-token-usage-copilot-costs",
+  "author": "Alexander Fortin; vendored Copilot cost patch by Clint Rorick",
+  "version": "0.3.0-copilot.1",
+  "description": "Vendored pi-token-usage with GitHub Copilot usage-based billing rates for token reports",
   "keywords": [
     "pi-package",
     "token-usage",
     "cost-tracking",
-    "session-analysis"
+    "session-analysis",
+    "github-copilot",
+    "ai-credits"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -32,7 +34,8 @@
     "package.json",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "PATCH_NOTES.md"
   ],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
@@ -41,7 +44,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/shaftoe/pi-token-usage"
+    "url": "git+ssh://git@github.com-personal/clintrorick/pi-token-usage-copilot-costs.git"
   },
   "scripts": {
     "build": "bun run check && tsc --project tsconfig.build.json",
@@ -76,5 +79,16 @@
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    },
+    "@sinclair/typebox": {
+      "optional": true
+    }
   }
 }

@@ -1,22 +1,34 @@
-# pi-token-usage
+# pi-token-usage-copilot-costs
 
-A [Pi coding agent](https://pi.dev) extension that
+A vendored [Pi coding agent](https://pi.dev) extension based on `@alexanderfortin/pi-token-usage` that:
 
 - analyzes token usage and cost across your session files
+- recalculates GitHub Copilot usage-based billing costs from token counts when pi stored zeroed Copilot costs
 - prunes old sessions files on demand
+
+See [PATCH_NOTES.md](./PATCH_NOTES.md) for the Copilot pricing patch and verification example.
 
 ## Installation
 
+Remove the upstream package first to avoid duplicate `/token-report` and `/token-prune` commands:
+
 ```bash
-# NPM (recommended)
-pi install npm:@alexanderfortin/pi-token-usage
-
-# Git
-pi install git:github.com/shaftoe/pi-token-usage
-
-# Or quick-test without installing
-pi -e ./pi-token-usage/src/index.ts
+pi remove npm:@alexanderfortin/pi-token-usage
 ```
+
+Install this vendored package locally:
+
+```bash
+pi install /Users/clintr/code/personal/pi-token-usage-copilot-costs
+```
+
+Or install a pinned git tag after this repo is pushed:
+
+```bash
+pi install git:github.com/clintrorick/pi-token-usage-copilot-costs@v0.3.0-copilot.1
+```
+
+Reload any already-running pi TUI with `/reload`.
 
 ## Usage
 

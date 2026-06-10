@@ -85,6 +85,25 @@ describe("StatsAccumulator", () => {
     expect(rows[0]!.costTotal).toBe(0);
   });
 
+  test("recalculates GitHub Copilot Claude Opus 4.8 costs from token counts", () => {
+    const acc = new StatsAccumulator();
+    acc.addAssistantMessage("claude-opus-4.8", "github-copilot", {
+      input: 390,
+      output: 127102,
+      cacheRead: 7180332,
+      cacheWrite: 554312,
+      totalTokens: 7862136,
+      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+    });
+
+    const row = acc.getRows()[0]!;
+    expect(row.costInput).toBe(0.00195);
+    expect(row.costOutput).toBe(3.17755);
+    expect(row.costCacheRead).toBe(3.590166);
+    expect(row.costCacheWrite).toBe(3.46445);
+    expect(row.costTotal).toBe(10.234116);
+  });
+
   describe("totalTokens calculation (bug fix)", () => {
     test("uses totalTokens when present", () => {
       const acc = new StatsAccumulator();

@@ -1,4 +1,5 @@
 import type { ModelStats, Totals, UsageInfo } from "./types.js";
+import { resolveUsageCost } from "./copilot-cost.js";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Stats accumulator
@@ -43,7 +44,7 @@ export class StatsAccumulator {
     }
 
     const s = this.stats.get(key)!;
-    const c = usage.cost ?? {};
+    const c = resolveUsageCost(model, provider, usage);
 
     s.turns++;
     s.inputTokens += usage.input ?? 0;
